@@ -1,0 +1,23 @@
+import java.util.*;
+
+public class InMemoryRepository<T> {
+    private Map<Long, T> storage = new HashMap<>();
+    private long currentId = 1;
+
+    public T save(Long id, T entity) {
+        storage.put(id, entity);
+        return entity;
+    }
+
+    public List<T> findAll() {
+        return new ArrayList<>(storage.values());
+    }
+
+    public Optional<T> findById(Long id) {
+        return Optional.ofNullable(storage.get(id));
+    }
+
+    public void deleteById(Long id) {
+        storage.remove(id);
+    }
+}
